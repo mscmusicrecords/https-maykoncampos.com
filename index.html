@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maykon Campos | Site oficial · Cantor e compositor</title>
+  <meta name="description" content="Site oficial de Maykon Campos (MC Icekon), cantor e compositor independente de Araguari, Minas Gerais. Conheça sua biografia, discografia e canais oficiais da MSC Music Records.">
+  <link rel="canonical" href="https://maykoncamposofficial75568.github.io/https-maykoncampos.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-site-verification" content="bgqSznL9MtloAGUFuchE3Yjtzxv0QbbUbACPqjMW-m0" />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maykon Campos | Site oficial">
+  <meta property="og:description" content="Site oficial de Maykon Campos (MC Icekon), cantor e compositor independente de Araguari, Minas Gerais. Conheça sua biografia, discografia e canais oficiais da MSC Music Records.">
+  <meta property="og:url" content="https://maykoncamposofficial75568.github.io/https-maykoncampos.com/">
+  <meta property="og:image" content="https://maykoncamposofficial75568.github.io/https-maykoncampos.com/IMG_8943.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://maykoncamposofficial75568.github.io/https-maykoncampos.com/#profile","url":"https://maykoncamposofficial75568.github.io/https-maykoncampos.com/","name":"Maykon Campos | Site oficial","inLanguage":"pt-BR","mainEntity":{"@id":"https://maykoncamposofficial75568.github.io/https-maykoncampos.com/#artist"}},{"@type":"Person","@id":"https://maykoncamposofficial75568.github.io/https-maykoncampos.com/#artist","name":"Maykon Campos","alternateName":["MC Icekon","Maykoncampos","Maycon Johnson Neves de Campos"],"url":"https://maykoncamposofficial75568.github.io/https-maykoncampos.com/","image":"https://maykoncamposofficial75568.github.io/https-maykoncampos.com/IMG_8943.png","jobTitle":["Cantor","Compositor"],"birthDate":"2003-02-11","birthPlace":{"@type":"City","name":"Uberlândia, Minas Gerais, Brasil"},"nationality":{"@type":"Country","name":"Brasil"},"sameAs":["https://open.spotify.com/artist/5kgME4Pd4AZIMaGjzjVM4C","https://www.instagram.com/maykoncampos_oficial","https://www.facebook.com/share/1A8aLNWpAM/","https://musicpro.live/artist/maykoncampos","https://www.youtube.com/channel/UCNJBUO3ydldrlA_n3gZC4Yw","https://soundcloud.com/maykon-campos-official"],"description":"Maykon Campos, também conhecido como MC Icekon, é um cantor e compositor brasileiro ligado à MSC Music Records, com atuação artística em Araguari, Minas Gerais."}]}</script>
+  <style>
+    :root {
+      --ink: #171719;
+      --paper: #f3eee7;
+      --red: #961d20;
+      --red-dark: #691417;
+      --line: rgba(23, 23, 25, .16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+    }
+
+    .rail {
+      position: fixed;
+      z-index: 20;
+      width: 82px;
+      height: 100vh;
+      border-right: 1px solid var(--line);
+      background: rgba(243, 238, 231, .94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 800 11px/1 Georgia, serif;
+      letter-spacing: -1px;
+    }
+
+    .rail-link {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .rail-index {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    main { grid-column: 2; overflow: hidden; }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(460px, 52%) minmax(400px, 48%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      padding: 34px clamp(36px, 5vw, 84px) 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+
+    .menu {
+      display: flex;
+      gap: 28px;
+    }
+
+    .menu a {
+      color: inherit;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .title-wrap {
+      margin: auto 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(76px, 8.4vw, 150px);
+      font-weight: 400;
+      line-height: .78;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+      margin-left: clamp(22px, 5vw, 82px);
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 520px;
+      margin: 32px 0 0 clamp(22px, 5vw, 82px);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(17px, 1.25vw, 21px);
+      line-height: 1.5;
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .hero-footer p {
+      width: 260px;
+      margin: 0;
+      font-size: 10px;
+      line-height: 1.7;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .scroll::after {
+      content: "↓";
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .portrait {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(20, 8, 9, .15), transparent 45%),
+        radial-gradient(circle at 55% 33%, #b94a4a 0, #8d171b 42%, #4d1014 100%);
+    }
+
+    .portrait::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .portrait-frame {
+      position: absolute;
+      inset: 3.5%;
+      border: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .portrait-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    .portrait-frame { z-index: 3; pointer-events: none; }
+
+    .portrait-tag {
+      position: absolute;
+      z-index: 4;
+      right: 28px;
+      bottom: 32px;
+      width: 138px;
+      background: rgba(28, 10, 12, .58);
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+      font-size: 9px;
+      line-height: 1.5;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .portrait-number {
+      position: absolute;
+      z-index: 4;
+      top: 28px;
+      right: 30px;
+      color: rgba(255,255,255,.8);
+      font-family: Georgia, serif;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .bio {
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      background: #20191a;
+      color: var(--paper);
+    }
+
+    .bio-heading {
+      padding: 90px clamp(36px, 5vw, 84px);
+      border-right: 1px solid rgba(255,255,255,.12);
+    }
+
+    .bio-heading h2 {
+      margin: 18px 0 0;
+      font-family: Georgia, serif;
+      font-size: clamp(56px, 6vw, 96px);
+      font-weight: 400;
+      line-height: .88;
+      letter-spacing: -.06em;
+    }
+
+    .bio-heading h2 em { display: block; color: #c64a4d; }
+
+    .bio-content {
+      padding: 90px clamp(36px, 7vw, 120px);
+      display: grid;
+      align-content: center;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0 0 48px;
+      font-family: Georgia, serif;
+      font-size: clamp(25px, 2.5vw, 42px);
+      line-height: 1.25;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,.16);
+    }
+
+    .fact {
+      padding: 20px 24px 0 0;
+      font-size: 11px;
+      line-height: 1.7;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #c64a4d;
+      font-size: 9px;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 42px;
+    }
+
+    .socials a {
+      min-width: 138px;
+      padding: 13px 16px;
+      border: 1px solid rgba(255,255,255,.22);
+      color: var(--paper);
+      text-decoration: none;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: .2s ease;
+    }
+
+    .socials a:hover {
+      border-color: #c64a4d;
+      background: #c64a4d;
+    }
+
+    .discography {
+      min-height: 60vh;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      background: var(--paper);
+    }
+
+    .discography-heading {
+      padding: 82px clamp(36px, 5vw, 84px);
+      border-right: 1px solid var(--line);
+    }
+
+    .discography-heading h2 {
+      margin: 18px 0 0;
+      font-family: Georgia, serif;
+      font-size: clamp(52px, 5.5vw, 88px);
+      font-weight: 400;
+      line-height: .88;
+      letter-spacing: -.06em;
+    }
+
+    .discography-heading h2 em {
+      display: block;
+      color: var(--red);
+    }
+
+    .catalog {
+      padding: 82px clamp(36px, 7vw, 120px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 42px 54px;
+      align-content: center;
+    }
+
+    .catalog-group h3 {
+      margin: 0 0 14px;
+      color: var(--red);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .catalog-group p {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(16px, 1.25vw, 21px);
+      line-height: 1.65;
+    }
+
+    #links .socials { margin-top: 0; }
+    #links .socials a {
+      min-width: 0;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    #links .socials a:hover,
+    #links .socials a:focus-visible {
+      color: var(--paper);
+      border-color: var(--red);
+      background: var(--red);
+    }
+
+    #links .contact-heading { margin-top: 26px; }
+    .professional-contact {
+      display: grid;
+      gap: 10px;
+    }
+    .professional-contact a {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      line-height: 1.4;
+      transition: .2s ease;
+    }
+    .professional-contact a span:first-child {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .professional-contact a:hover,
+    .professional-contact a:focus-visible {
+      border-color: var(--red);
+      background: rgba(150,29,32,.06);
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 58px minmax(0, 1fr); }
+      .rail { width: 58px; }
+      .hero { grid-template-columns: 56% 44%; }
+      .menu { display: none; }
+      h1 { font-size: clamp(64px, 10vw, 96px); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { display: block; }
+      .rail { display: none; }
+      main { overflow: visible; }
+      .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      .portrait { min-height: 0; aspect-ratio: 1 / 1; }
+      .hero-copy { min-height: 64vh; padding: 24px 20px 30px; }
+      .title-wrap { margin: 48px 0; }
+      h1 { font-size: clamp(58px, 20vw, 82px); }
+      h1 span { margin-left: 30px; }
+      .intro { margin: 24px 0 0 30px; font-size: 16px; }
+      .hero-footer p { display: none; }
+      .bio { grid-template-columns: 1fr; }
+      .bio-heading { padding: 58px 24px 44px; border-right: 0; }
+      .bio-content { padding: 54px 24px 64px; }
+      .facts { grid-template-columns: 1fr; }
+      .fact { border-bottom: 1px solid rgba(255,255,255,.12); padding: 16px 0; }
+      .discography { grid-template-columns: 1fr; }
+      .discography-heading { padding: 58px 24px 44px; border-right: 0; }
+      .catalog { grid-template-columns: 1fr; padding: 54px 24px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Navegação lateral">
+      <div class="mark">MC</div>
+      <a class="rail-link" href="#bio">MSC MUSIC RECORDS</a>
+      <div class="rail-index">01 / 03</div>
+    </aside>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <header class="topbar">
+            <div class="label">Araguari · Brasil</div>
+            <nav class="menu" aria-label="Menu principal">
+              <a href="#bio">Biografia</a>
+              <a href="#music">Música</a>
+              <a href="#links">Contato</a>
+            </nav>
+          </header>
+
+          <div class="title-wrap">
+            <div class="eyebrow">Artista independente</div>
+            <h1 id="hero-title">Maykon <span>Campos</span></h1>
+            <p class="intro">Cantor e compositor de sons que atravessam pop, rock, rap e funk brasileiro.</p>
+          </div>
+
+          <footer class="hero-footer">
+            <p>Pop · Rock · Rap · Funk brasileiro<br>Arabian Funk · Christmas Pop</p>
+            <a class="scroll" href="#bio">Conhecer</a>
+          </footer>
+        </div>
+
+        <div class="portrait">
+          <img class="portrait-photo" src="IMG_8943.png" alt="Retrato oficial de Maykon Campos" width="1254" height="1254" fetchpriority="high">
+          <div class="portrait-frame" aria-hidden="true"></div>
+          <div class="portrait-number">Est. 2003</div>
+          <div class="portrait-tag">Cantor · Compositor<br>MSC Music Records</div>
+        </div>
+      </section>
+
+      <section class="bio" id="bio" aria-labelledby="bio-title">
+        <div class="bio-heading">
+          <div class="label">Sobre o artista</div>
+          <h2 id="bio-title">Minha <em>história</em></h2>
+        </div>
+        <div class="bio-content">
+          <p class="lead">Maycon Johnson Neves de Campos, conhecido artisticamente como Maykon Campos e também como MC Icekon, nasceu em Uberlândia em 11 de fevereiro de 2003 e desenvolve sua trajetória artística em Araguari, Minas Gerais.</p>
+          <div class="facts" id="music">
+            <div class="fact"><strong>Nome artístico</strong>Maykon Campos / MC Icekon</div>
+            <div class="fact"><strong>Base</strong>Araguari, Minas Gerais</div>
+            <div class="fact"><strong>Gravadora</strong>MSC Music Records</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="discography" aria-labelledby="discography-title">
+        <div class="discography-heading">
+          <div class="label">Catálogo artístico</div>
+          <h2 id="discography-title">Sons <em>& personagens</em></h2>
+        </div>
+        <div class="catalog">
+          <div class="catalog-group">
+            <h3>Álbuns</h3>
+            <p>Noites Frias · Paradise of Intimacy: Thousands of Years · Mais Sexy Que Eu Não Existe · Miksheike Mumu · Finjo Ser Homem Para Enganar as Mulheres · MANI MANI</p>
+          </div>
+          <div class="catalog-group">
+            <h3>EPs</h3>
+            <p>Brincando com Penny Waser · O Lobo · O Salva Vidas · Sétimo Momento · Sorvexote · Halloween — Era Egípcia · Romântica Central Telemóvel · Horror do Natal (Cry My Babey)</p>
+          </div>
+          <div class="catalog-group">
+            <h3>Singles</h3>
+            <p>MANI MANI · BILLEY · HABIBI HALAHALA · VACA MUMU · Bora de Mec · Tenho Tudo Sim</p>
+          </div>
+          <div class="catalog-group" id="links">
+            <h3>Canais oficiais</h3>
+            <div class="socials">
+              <a href="https://www.instagram.com/maykoncampos_oficial" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://whatsapp.com/channel/0029VbDh1qKGZNCnFiCOwd2C" target="_blank" rel="noreferrer">Canal WhatsApp</a>
+              <a href="https://www.facebook.com/share/1A8aLNWpAM/" target="_blank" rel="noreferrer">Facebook</a>
+            </div>
+            <h3 class="contact-heading">Contato profissional</h3>
+            <div class="professional-contact">
+              <a href="mailto:maykoncampos13@icloud.com">
+                <span>Enviar e-mail</span>
+                <span>maykoncampos13@icloud.com</span>
+              </a>
+              <a href="https://wa.me/5534984274274" target="_blank" rel="noopener noreferrer">
+                <span>Conversar no WhatsApp</span>
+                <span>+55 (34) 98427-4274</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+
