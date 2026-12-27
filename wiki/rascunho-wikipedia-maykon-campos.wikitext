@@ -1,0 +1,31 @@
+<!-- Rascunho disponibilizado no repositório oficial da MSC Music Records.
+Não é um verbete da Wikipédia publicado ou aprovado. A inclusão depende das regras editoriais e de fontes independentes. -->
+{{Info/Música/artista
+|nome = Maykon Campos
+|fundo = cantor_solo
+|apelido = Maykoncampos; MC Icekon
+|nacionalidade = brasileira
+|gênero = pop, rock, rap, funk brasileiro
+|ocupação = cantor e compositor
+|gravadora = MSC Music Records
+|website = [https://mscmusicrecords.github.io/https-maykoncampos.com/ Site oficial]
+}}
+
+'''Maykon Campos''', também creditado como '''Maykoncampos''', é um cantor e compositor brasileiro com atuação em [[Araguari]], [[Minas Gerais]].<ref>[https://www.bandmix.com.br/maykoncampos/ MaykonCampos]. BandMix.</ref><ref name="site">[https://mscmusicrecords.github.io/https-maykoncampos.com/ Maykon Campos]. Site oficial.</ref>
+
+== Carreira musical ==
+Em seu site oficial, Campos também se apresenta como '''MC Icekon''' e cita o [[pop]], o [[rock]], o [[rap]] e o [[funk brasileiro]] entre os gêneros de seu repertório.<ref name="site" />
+
+Em 2026, lançou o álbum ''MANIMANI (Álbum novo)'', composto por dez faixas.<ref name="album">[https://open.spotify.com/album/3kGtU8UgotofZiI5wN0KQn MANIMANI (Álbum novo)]. Spotify.</ref>
+
+== Discografia selecionada ==
+* ''MANIMANI (Álbum novo)'' (2026) — álbum.<ref name="album" />
+* ''BILLIEY'' (2026) — single.<ref>[https://open.spotify.com/album/493vfroYNKMpeEYRwm9Aoo BILLIEY]. Spotify.</ref>
+
+== Referências ==
+{{Referências}}
+
+== Ligações externas ==
+* [https://mscmusicrecords.github.io/https-maykoncampos.com/ Site oficial]
+* [https://open.spotify.com/artist/5kgME4Pd4AZIMaGjzjVM4C Maykoncampos no Spotify]
+* [https://mscmusicrecords.github.io/https-maykoncampos.com/wiki/maykon-campos.html Perfil biográfico oficial]
