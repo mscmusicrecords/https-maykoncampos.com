@@ -387,7 +387,9 @@
       z-index: 4;
       top: 28px;
       right: 30px;
-      color: rgba(255,255,255,.8);
+      color: white;
+      background: rgba(28, 10, 12, .68);
+      padding: 4px 8px;
       font-family: Georgia, serif;
       font-size: 12px;
       font-style: italic;
@@ -415,7 +417,7 @@
       letter-spacing: -.06em;
     }
 
-    .bio-heading h2 em { display: block; color: #c64a4d; }
+    .bio-heading h2 em { display: block; color: #e58a8c; }
 
     .bio-content {
       padding: 90px clamp(36px, 7vw, 120px);
@@ -451,7 +453,7 @@
     .fact strong {
       display: block;
       margin-bottom: 7px;
-      color: #c64a4d;
+      color: #e58a8c;
       font-size: 9px;
     }
 
@@ -477,8 +479,8 @@
     }
 
     .socials a:hover {
-      border-color: #c64a4d;
-      background: #c64a4d;
+      border-color: #e58a8c;
+      background: var(--red);
     }
 
     .discography {
@@ -643,7 +645,7 @@
         </div>
 
         <div class="portrait">
-          <img class="portrait-photo" src="IMG_8943.png" alt="Retrato oficial de Maykon Campos" width="1254" height="1254" fetchpriority="high">
+          <img class="portrait-photo" src="maykon-768.webp" srcset="maykon-480.webp 480w, maykon-768.webp 768w, maykon-1254.webp 1254w" sizes="(max-width: 720px) 100vw, max(48vw, 100vh)" alt="Retrato oficial de Maykon Campos" width="1254" height="1254" fetchpriority="high">
           <div class="portrait-frame" aria-hidden="true"></div>
           <div class="portrait-number">Est. 2003</div>
           <div class="portrait-tag">Cantor · Compositor<br>MSC Music Records</div>
