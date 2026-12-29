@@ -10,6 +10,7 @@ on:
       - 'maykon-*.webp'
       - 'noticias/maykon-campos-mani-mani.html'
       - 'wiki/maykon-campos.html'
+      - 'painel-maykon-campos.html'
       - '.github/workflows/deploy-artist-site.yml'
   workflow_dispatch:
 permissions:
@@ -31,7 +32,7 @@ jobs:
       - name: Prepare static website
         run: |
           mkdir -p _site
-          cp index.html sitemap.xml robots.txt IMG_8943.png maykon-*.webp _site/
+          cp index.html sitemap.xml robots.txt IMG_8943.png maykon-*.webp painel-maykon-campos.html _site/
           mkdir -p _site/noticias
           cp noticias/maykon-campos-mani-mani.html _site/noticias/
           mkdir -p _site/wiki
