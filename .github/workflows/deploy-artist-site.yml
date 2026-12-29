@@ -9,6 +9,7 @@ on:
       - 'IMG_8943.png'
       - 'maykon-*.webp'
       - 'noticias/maykon-campos-mani-mani.html'
+      - 'noticias/maykon-campos-musica-criatividade-independencia.html'
       - 'wiki/maykon-campos.html'
       - 'painel-maykon-campos.html'
       - '.github/workflows/deploy-artist-site.yml'
@@ -34,7 +35,7 @@ jobs:
           mkdir -p _site
           cp index.html sitemap.xml robots.txt IMG_8943.png maykon-*.webp painel-maykon-campos.html _site/
           mkdir -p _site/noticias
-          cp noticias/maykon-campos-mani-mani.html _site/noticias/
+          cp noticias/maykon-campos-mani-mani.html noticias/maykon-campos-musica-criatividade-independencia.html _site/noticias/
           mkdir -p _site/wiki
           cp wiki/maykon-campos.html _site/wiki/
       - uses: actions/upload-pages-artifact@v3
