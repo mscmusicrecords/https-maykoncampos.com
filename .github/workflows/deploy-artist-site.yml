@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'charts.html'
+      - 'charts-assets/**'
       - 'sitemap.xml'
       - 'robots.txt'
       - 'IMG_8943.png'
@@ -34,6 +36,9 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html sitemap.xml robots.txt IMG_8943.png maykon-*.webp painel-maykon-campos.html _site/
+          cp charts.html _site/
+          mkdir -p _site/charts-assets
+          cp charts-assets/*.webp _site/charts-assets/
           mkdir -p _site/noticias
           cp noticias/maykon-campos-mani-mani.html noticias/maykon-campos-musica-criatividade-independencia.html _site/noticias/
           mkdir -p _site/wiki
