@@ -741,6 +741,82 @@
     }, pageData));
   }, true);
 
+
+  /* Meta Pixel: consentimento de publicidade independente da medição do Google. */
+  const META_ID = '634178352520956';
+  const META_STORE = 'msc_maykon_meta_consent_v1';
+  let metaEnabled = false, metaInitialized = false, metaPageSent = false;
+  function readMetaChoice() {
+    try {
+      const value = JSON.parse(localStorage.getItem(META_STORE) || 'null');
+      if (value && ['yes','no'].includes(value.choice) && Number.isFinite(value.savedAt) &&
+          Date.now() - value.savedAt >= 0 && Date.now() - value.savedAt < DAYS * 86400000) return value.choice;
+    } catch (_) {}
+    return null;
+  }
+  function rememberMetaChoice(choice) {
+    try { localStorage.setItem(META_STORE, JSON.stringify({choice: choice, savedAt: Date.now()})); } catch (_) {}
+  }
+  function activateMeta() {
+    if (metaEnabled) return;
+    // Nunca carregar o Pixel em URLs com parâmetros ou fragmentos não previstos.
+    if (location.search || location.hash) return;
+    metaEnabled = true;
+    if (!metaInitialized) {
+      metaInitialized = true;
+      if (!window.fbq) {
+        const q = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+        q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
+        window.fbq = q; window._fbq = q;
+        const script = document.createElement('script');
+        script.async = true; script.referrerPolicy = 'no-referrer';
+        script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(script);
+      }
+      window.fbq('consent', 'grant');
+      window.fbq('set', 'autoConfig', false, META_ID);
+      window.fbq('init', META_ID);
+    } else window.fbq('consent', 'grant');
+    if (!metaPageSent) {
+      metaPageSent = true;
+      window.fbq('trackSingle', META_ID, 'PageView');
+    }
+  }
+  function deactivateMeta() {
+    metaEnabled = false;
+    if (metaInitialized) window.fbq('consent', 'revoke');
+    try {
+      for (const entry of document.cookie.split(';')) {
+        const name = entry.split('=')[0].trim();
+        if (name !== '_fbp' && name !== '_fbc') continue;
+        for (const path of [BASE, '/']) {
+          document.cookie = name + '=; Max-Age=0; path=' + path + '; Secure; SameSite=Lax';
+          document.cookie = name + '=; Max-Age=0; path=' + path + '; domain=' + location.hostname + '; Secure; SameSite=Lax';
+        }
+      }
+    } catch (_) {}
+  }
+  function metaEventFor(target) {
+    if (target.protocol !== 'https:') return null;
+    const host = target.hostname.toLowerCase().replace(/^www\./, '');
+    if (target.origin === location.origin && target.pathname === BASE + 'atendimento-oficial.html') return 'OfficialChatClick';
+    if (['open.spotify.com','music.apple.com','deezer.com','tidal.com','music.youtube.com','soundcloud.com','audiomack.com','palcomp3.com.br','music.amazon.com.br'].includes(host)) return 'MusicPlatformClick';
+    if (['ffm.to','musicpro.live','maykon-campos-lancamentos.giddycivet8.chatgpt.site'].includes(host)) return 'ReleaseLinkClick';
+    if (['instagram.com','facebook.com','youtube.com','bsky.app','threads.com','x.com','whatsapp.com','linktr.ee'].includes(host)) return 'SocialLinkClick';
+    if (host === 'bnds.us' || host === 'bandsintown.com') return 'ShowAgendaClick';
+    if (host === 'msc-merch-maykon-campos.giddycivet8.chatgpt.site') return 'MerchClick';
+    return null;
+  }
+  document.addEventListener('click', function (event) {
+    if (!metaEnabled || !event.isTrusted) return;
+    const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!anchor) return;
+    let target;
+    try { target = new URL(anchor.href, location.href); } catch (_) { return; }
+    const name = metaEventFor(target);
+    if (name) window.fbq('trackSingleCustom', META_ID, name);
+  }, true);
+
   function setupPreferences() {
     if (!document.body) return;
     const style = document.createElement('style');
@@ -748,7 +824,7 @@
     document.head.appendChild(style);
     const container = document.createElement('div');
     container.id = 'msc-analytics-preferences';
-    container.innerHTML = '<section id="msc-preference-panel" aria-label="Preferências de medição" hidden><h2>Medição de audiência opcional</h2><p>Com sua autorização, o Google Analytics usa cookies para contar visitas e domínios externos clicados. Não enviamos parâmetros dos links nem usamos essa medição para publicidade personalizada. Recusar não muda o acesso ao site. Sua escolha fica neste navegador por 180 dias; você pode alterá-la a qualquer momento.</p><div class="msc-options"><button type="button" id="msc-choice-accept">Aceitar medição</button><button type="button" id="msc-choice-reject">Recusar medição</button></div><p id="msc-preference-status" role="status" style="margin:8px 0 0"></p></section><button type="button" id="msc-preference-toggle" aria-controls="msc-preference-panel" aria-expanded="false">Preferências de privacidade</button>';
+    container.innerHTML = '<section id="msc-preference-panel" aria-label="Preferências de medição" hidden><h2>Medição de audiência opcional</h2><p>Com sua autorização, o Google Analytics usa cookies para contar visitas e domínios externos clicados. A medição Meta abaixo é separada e opcional. Recusar não muda o acesso ao site. As escolhas ficam neste navegador por até 180 dias e podem ser alteradas a qualquer momento.</p><div class="msc-options"><button type="button" id="msc-choice-accept">Aceitar medição</button><button type="button" id="msc-choice-reject">Recusar medição</button></div><p id="msc-preference-status" role="status" style="margin:8px 0 12px"></p><hr><h2>Pixel da Meta (publicidade opcional)</h2><p>Se aceitar, o Pixel envia visitas e categorias de cliques em links oficiais à Meta para medir publicidade e atribuição. A Meta pode receber cookies, URL da página, endereço IP e informações do navegador. Não enviamos dados de formulários nem valores pessoais personalizados ao Pixel. Consulte a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" style="color:#094d94">Política de Privacidade da Meta</a>.</p><div class="msc-options"><button type="button" id="msc-meta-accept">Aceitar Meta</button><button type="button" id="msc-meta-reject">Recusar Meta</button></div><p id="msc-meta-status" role="status" style="margin:8px 0 0"></p></section><button type="button" id="msc-preference-toggle" aria-controls="msc-preference-panel" aria-expanded="false">Preferências de privacidade</button>';
     document.body.appendChild(container);
     const panel = container.querySelector('#msc-preference-panel');
     const toggle = container.querySelector('#msc-preference-toggle');
@@ -773,10 +849,37 @@
     if (choice === 'yes') activate();
     else if (choice === 'no') deactivate();
     syncChoice(choice);
-    show(choice === null);
+    show(choice === null || readMetaChoice() === null);
     toggle.addEventListener('click', function () { show(panel.hidden); });
     container.querySelector('#msc-choice-accept').addEventListener('click', function () { choose('yes'); });
     container.querySelector('#msc-choice-reject').addEventListener('click', function () { choose('no'); });
+
+    const metaStatus = container.querySelector('#msc-meta-status');
+    function syncMetaChoice(choice) {
+      metaStatus.textContent = choice === 'yes' ? 'Pixel Meta autorizado.' :
+        choice === 'no' ? 'Pixel Meta recusado.' : 'Pixel Meta desativado até sua autorização.';
+    }
+    function chooseMeta(choice) {
+      rememberMetaChoice(choice);
+      if (choice === 'yes') activateMeta();
+      else deactivateMeta();
+      syncMetaChoice(choice);
+      show(false);
+      toggle.focus();
+    }
+    const metaChoice = readMetaChoice();
+    if (metaChoice === 'yes') activateMeta();
+    else if (metaChoice === 'no') deactivateMeta();
+    syncMetaChoice(metaChoice);
+    container.querySelector('#msc-meta-accept').addEventListener('click', function () { chooseMeta('yes'); });
+    container.querySelector('#msc-meta-reject').addEventListener('click', function () { chooseMeta('no'); });
+    window.addEventListener('storage', function (event) {
+      if (event.key !== META_STORE && event.key !== null) return;
+      const choice = readMetaChoice();
+      if (choice === 'yes') activateMeta(); else deactivateMeta();
+      syncMetaChoice(choice);
+      if (choice === null) show(true);
+    });
     // Sincroniza revogação em outras abas abertas desta mesma origem.
     window.addEventListener('storage', function (event) {
       if (event.key !== STORE && event.key !== null) return;
@@ -784,7 +887,7 @@
       if (updated === 'yes') activate();
       else deactivate();
       syncChoice(updated);
-      show(updated === null);
+      show(updated === null || readMetaChoice() === null);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPreferences, { once: true });
