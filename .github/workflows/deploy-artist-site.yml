@@ -7,6 +7,7 @@ on:
       - 'charts.html'
       - 'equipe-mscmusicgrup.html'
       - 'charts-assets/**'
+      - 'kits/**'
       - 'sitemap.xml'
       - 'robots.txt'
       - 'IMG_8943.png'
@@ -44,6 +45,7 @@ jobs:
           cp noticias/maykon-campos-mani-mani.html noticias/maykon-campos-musica-criatividade-independencia.html _site/noticias/
           mkdir -p _site/wiki
           cp wiki/maykon-campos.html _site/wiki/
+          if [ -d kits ]; then mkdir -p _site/kits && cp kits/*.pdf _site/kits/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
