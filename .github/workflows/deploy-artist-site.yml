@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'charts.html'
       - 'equipe-mscmusicgrup.html'
+      - 'atendimento-oficial.html'
       - 'charts-assets/**'
       - 'kits/**'
       - 'sitemap.xml'
@@ -38,7 +39,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html sitemap.xml robots.txt IMG_8943.png maykon-*.webp painel-maykon-campos.html _site/
-          cp charts.html equipe-mscmusicgrup.html _site/
+          cp charts.html equipe-mscmusicgrup.html atendimento-oficial.html _site/
           mkdir -p _site/charts-assets
           cp charts-assets/*.webp _site/charts-assets/
           mkdir -p _site/noticias
